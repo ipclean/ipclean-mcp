@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cc.ipclean/ipclean-mcp",
+  "description": "Free IP purity scoring, 5-DB GeoIP/RDAP checks, HTTP(S)/SOCKS5 proxy audits & ASN/BGP lookups.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ipclean.cc/mcp",
+  "repository": {
+    "url": "https://github.com/ipclean/ipclean-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ipclean.cc/api/mcp"
+    }
+  ]
+}

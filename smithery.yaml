@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      endpoint:
+        type: string
+        default: "https://ipclean.cc/api/mcp"
+        description: "IPclean stateless HTTP MCP endpoint URL"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["bin/ipclean-mcp.mjs"],
+      env: {
+        IPCLEAN_MCP_URL: config?.endpoint || "https://ipclean.cc/api/mcp"
+      }
+    })

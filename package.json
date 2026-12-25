@@ -1,0 +1,45 @@
+{
+  "name": "ipclean-mcp",
+  "version": "1.0.0",
+  "description": "Free Model Context Protocol (MCP) server and stdio bridge for IPclean.cc — open 0-100 IP purity scoring, 5-DB GeoIP + RIR RDAP verification, live HTTP(S)/SOCKS5 proxy audits, and ASN/BGP lookups.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ipclean.cc/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ipclean/ipclean-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ipclean/ipclean-mcp/issues"
+  },
+  "bin": {
+    "ipclean-mcp": "./bin/ipclean-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node bin/ipclean-mcp.mjs",
+    "test": "node --test test/bridge.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ip-purity",
+    "geoip",
+    "rdap",
+    "dnsbl",
+    "bgp",
+    "asn",
+    "proxy-check",
+    "proxy-audit",
+    "ipclean"
+  ]
+}
