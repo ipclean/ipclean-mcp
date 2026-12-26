@@ -31,7 +31,7 @@ function printHelp() {
       '  - check_proxy  Live in-memory HTTP(S)/SOCKS5 proxy handshake & exit IP audit',
       '  - lookup_asn   Inspect ASN holder, RIR registry & announced BGP prefixes',
       '',
-      'Docs: https://ipclean.cc/mcp',
+      'Docs: https://ipclean.cc/docs | MCP: https://ipclean.cc/mcp | OpenAPI: https://ipclean.cc/openapi.json',
       '',
     ].join('\n')
   );

@@ -390,14 +390,26 @@ test('repository metadata & official MCP registry manifest constraints', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const serverJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'server.json'), 'utf8'));
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const readmeZh = fs.readFileSync(path.join(ROOT, 'README.zh-CN.md'), 'utf8');
 
   assert.equal(pkg.name, 'ipclean-mcp');
   assert.equal(pkg.version, serverJson.version);
+  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('README.zh-CN.md'));
   assert.equal(serverJson.remotes[0].url, 'https://ipclean.cc/api/mcp');
   assert.ok(
     serverJson.description.length > 0 && serverJson.description.length <= 100,
     `server.json description must be <= 100 chars (got ${serverJson.description.length})`
   );
   assert.match(readme, /https:\/\/ipclean\.cc\/api\/mcp/);
+  assert.match(readme, /https:\/\/ipclean\.cc\/docs/);
+  assert.match(readme, /https:\/\/ipclean\.cc\/openapi\.json/);
   assert.match(readme, /clamp\(100 \+ sum\(signed_deductions\), 0, 100\)/);
+  assert.match(readmeZh, /https:\/\/ipclean\.cc\/api\/mcp/);
+  assert.match(readmeZh, /https:\/\/ipclean\.cc\/docs/);
+  assert.match(readmeZh, /https:\/\/ipclean\.cc\/openapi\.json/);
+  assert.match(readmeZh, /clamp\(100 \+ sum\(signed_deductions\), 0, 100\)/);
+  assert.match(readmeZh, /应用层不进行持久化存储/);
+  assert.doesNotMatch(readmeZh, /绝不写入数据库或日志/);
+  assert.doesNotMatch(readme, /\b(clash|sing-box|mihomo|vpn)\b/i);
+  assert.doesNotMatch(readmeZh, /\b(clash|sing-box|mihomo|vpn)\b/i);
 });
